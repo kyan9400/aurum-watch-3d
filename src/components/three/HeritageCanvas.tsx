@@ -37,6 +37,7 @@ export default function HeritageCanvas({ dprCap, onReady, onLost }: Props) {
     <div ref={wrap} className="absolute inset-0">
       <Canvas
         // turntable: continuous while visible in full motion; otherwise one frame on demand
+        resize={{ scroll: false }}
         frameloop={inView && !reduced ? "always" : "demand"}
         dpr={[1, dprCap]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}

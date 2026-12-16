@@ -1,5 +1,6 @@
 "use client";
 
+import { SceneBoundary } from "@/components/SceneBoundary";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { probeGPU, wants3D, type Probe } from "@/lib/quality";
@@ -55,7 +56,7 @@ export default function Stage({ children }: { children: ReactNode }) {
   const posterVisible = !ready || !show3D;
 
   return (
-    <div className="relative" data-stage-phase={phase}>
+    <div className="relative" data-stage-phase={phase} data-stage-live={!posterVisible}>
       <div className="stage-layer">
         <div className="stage-glow" aria-hidden="true" />
         <div className={`stage-poster ${posterVisible ? "" : "is-hidden"}`} data-phase={phase}>
@@ -63,7 +64,9 @@ export default function Stage({ children }: { children: ReactNode }) {
         </div>
         {show3D && (
           <div className={`stage-canvas ${ready ? "is-ready" : ""}`}>
-            <WatchCanvas tier={probe.tier} onReady={onReady} onLost={onLost} />
+            <SceneBoundary onLost={onLost}>
+              <WatchCanvas tier={probe.tier} onReady={onReady} onLost={onLost} />
+            </SceneBoundary>
           </div>
         )}
         {probe && !probe.webgl && (

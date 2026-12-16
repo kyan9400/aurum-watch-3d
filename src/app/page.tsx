@@ -5,7 +5,7 @@ import ExplodedLegend from "@/components/ExplodedLegend";
 import ReserveButton from "@/components/ReserveButton";
 import MiniDial from "@/components/MiniDial";
 import MobileMenu from "@/components/MobileMenu";
-import { MotionNotice, MotionToggle } from "@/components/MotionToggle";
+import { MotionToggle } from "@/components/MotionToggle";
 import HeritagePiece from "@/components/HeritagePiece";
 import Reveal from "@/components/Reveal";
 import ScrollChrome from "@/components/ScrollChrome";
@@ -439,7 +439,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-      <MotionNotice />
       <Reveal />
       <Pointer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />

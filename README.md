@@ -86,8 +86,7 @@ A procedural wristwatch on one sticky `<Canvas frameloop="demand">` spanning the
 - glTF is decoded with three's local `MeshoptDecoder`; no Draco, no CDN.
 
 ### Motion & fallbacks
-- Full motion by default on a first visit, even when the OS asks for reduced motion; a "Reduce motion" / "Turn on full
-  motion" toggle (header, footer, and a first-visit notice when the OS setting is on) is remembered in localStorage and
+- The first visit follows the system setting. The header and footer motion controls save a choice in localStorage,
   respected on later visits; `?motion=full|reduced` overrides. Reduced motion cuts between poses, stops the
   sway and the movement animation, and lets the seconds hand jump. The exploded view still follows the scroll.
 - Without WebGL, on a software renderer, or if the context is lost, the SVG poster stays and follows the configurator, so the page works fully.

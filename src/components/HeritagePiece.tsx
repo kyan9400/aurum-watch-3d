@@ -1,5 +1,6 @@
 "use client";
 
+import { SceneBoundary } from "@/components/SceneBoundary";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { probeGPU, TIERS, wants3D } from "@/lib/quality";
@@ -52,7 +53,11 @@ export default function HeritagePiece() {
       <div ref={ref} className={`heritage-stage ${ready ? "is-ready" : ""}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- static still of the same scan; shown until the 3D is ready */}
         <img className="heritage-poster" src={POSTER} alt="Meridian No. 1, a gold pocket watch with an engraved case" width={720} height={720} loading="lazy" decoding="async" />
-        {dprCap !== null && !lost && <HeritageCanvas dprCap={dprCap} onReady={onReady} onLost={onLost} />}
+        {dprCap !== null && !lost && (
+          <SceneBoundary onLost={onLost}>
+            <HeritageCanvas dprCap={dprCap} onReady={onReady} onLost={onLost} />
+          </SceneBoundary>
+        )}
       </div>
       <figcaption className="heritage-caption">
         <span className="heritage-no">Meridian No. 1 · 1911</span>

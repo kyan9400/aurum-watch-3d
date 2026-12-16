@@ -1,8 +1,7 @@
 "use client";
 
 /* Motion preference.
-   The site starts in full motion on a first visit, even when the OS asks for reduced motion (many people turn
-   animations off for speed, not comfort). "Reduce motion" switches it off; the choice is remembered in localStorage
+   Follow the system preference until the visitor chooses a mode. The choice is saved in localStorage
    and respected on later visits. ?motion=full / ?motion=reduced in the URL overrides it. */
 
 import { useSyncExternalStore } from "react";
@@ -31,7 +30,7 @@ function getState(): MotionState {
   if (!state) {
     const systemReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const choice = readChoice();
-    const reduced = choice === "reduced";
+    const reduced = choice === null ? systemReduced : choice === "reduced";
     state = { reduced, systemReduced, choice };
     document.documentElement.classList.toggle("reduce-motion", reduced);
   }

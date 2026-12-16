@@ -17,6 +17,7 @@ function WatchCanvas({ tier, onReady, onLost }: Props) {
   return (
     <Canvas
       frameloop="demand"
+      resize={{ scroll: false }}
       dpr={[1, settings.dprCap]}
       gl={{ antialias: settings.antialias, alpha: true, powerPreference: "high-performance", stencil: false }}
       camera={{ fov: 30, position: [0, 0, 7.6], near: 0.1, far: 40 }}
@@ -70,12 +71,14 @@ function WatchRig({ tier, onReady, onLost }: Props) {
       }
       built = m;
       setModel(m);
+    }).catch(() => {
+      if (!cancelled) onLost();
     });
     return () => {
       cancelled = true;
       built?.dispose();
     };
-  }, [tier, gl]);
+  }, [tier, gl, onLost]);
 
   return model ? <LiveWatch model={model} tier={tier} onReady={onReady} onLost={onLost} /> : null;
 }

@@ -850,6 +850,12 @@
     margin: 4px 0 !important;
     font-variant-numeric: tabular-nums;
   }
+  .watch-turn {
+    display: flex;
+  }
+  [data-stage-live="false"] .config-actions .watch-turn {
+    display: none;
+  }
   .config-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1303,23 +1309,6 @@
     .footer-end {
       justify-items: end;
     }
-  }
-
-  .motion-notice {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    z-index: 60;
-    max-width: 24rem;
-    padding: 16px;
-    background: var(--color-umber-2);
-    border: 1px solid var(--color-line);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-  }
-  .motion-notice p {
-    margin: 0 0 12px;
-    font-size: 0.9375rem;
   }
 
   /* ---------- mobile stage layout: watch on top, words below ---------- */

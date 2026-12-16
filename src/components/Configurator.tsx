@@ -65,7 +65,7 @@ export default function Configurator() {
       </div>
 
       <div className="config-actions">
-        <div className="flex items-center gap-2" role="group" aria-label="Turn the watch">
+        <div className="watch-turn items-center gap-2" role="group" aria-label="Turn the watch">
           <button type="button" className="btn-icon" onClick={() => nudgeYaw(-0.5)} aria-label="Turn the watch left">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
